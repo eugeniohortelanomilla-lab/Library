@@ -1,0 +1,529 @@
+/*This applies the background ONLY to the login page body */
+.portal-body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    
+    /* THE FIXSince bg.png is in the same folder as this CSS file */
+    background-image: url('bg.png') !important; 
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Dark Tint Overlay so you can still read the "Library Access" text */
+.portal-body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(
+        circle at center, 
+        rgba(15, 23, 42, 0.6) 0%, 
+        rgba(15, 23, 42, 0.9) 100%
+    );
+    backdrop-filter: blur(4px); /* Blurs the library image slightly */
+    z-index: -1;
+}
+
+:root {
+    --primary: #6366f1;
+    --accent: #a855f7;
+    --bg: #0f172a;
+    --glass: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+* { box-sizing: border-box; transition: all 0.3s ease; }
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: radial-gradient(circle at top right, #1e1b4b, #0f172a);
+    color: #f8fafc;
+    min-height: 100vh;
+}
+
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Login Portal */
+.portal-container {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    background: #0f172a;
+}
+
+.login-box {
+    padding: 3rem;
+    text-align: center;
+    width: 400px;
+    animation: fadeIn 0.8s ease;
+}
+
+/* Modern Inputs */
+input {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.2); /* Soft purple glow */
+    transform: translateY(-2px); /* Slight lift */
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--primary);
+    background: rgba(255, 255, 255, 0.1);
+    outline: none;
+}
+
+/* Buttons */
+.btn, .primary-btn {
+    padding: 12px 24px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    color: white;
+}
+
+.primary-btn { background: linear-gradient(135deg, var(--primary), var(--accent)); width: 100%; }
+.btn-post { background: #10b981; }
+.btn-delete { background: #ef4444; }
+
+/* Grid & Cards */
+.modern-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--glass);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    position: relative;
+    animation: slideUp 0.5s ease-out forwards;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+}
+
+.card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+.card-info { padding: 1.5rem; }
+
+/* Animations */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.card img {
+    width: 100%;
+    height: 380px; /* Uniform height for the library look */
+    object-fit: contain; /* Shows the whole book cover without cropping */
+    background-color: rgba(0,0,0,0.2); /* Fills gaps if cover aspect ratio differs */
+}
+
+
+:root {
+    --primary: #6366f1;
+    --accent: #a855f7;
+    --bg: #0f172a;
+    --glass: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+* { box-sizing: border-box; transition: all 0.3s ease; }
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: radial-gradient(circle at top right, #1e1b4b, #0f172a);
+    color: #f8fafc;
+    min-height: 100vh;
+}
+
+/* Glassmorphism */
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Login Portal */
+.portal-container {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    background: #0f172a;
+}
+
+.login-box.glass-card {
+    background: rgba(255, 255, 255, 0.05); /* Very transparent white */
+    backdrop-filter: blur(20px) saturate(180%); /* This creates the "Frosted Glass" look */
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Thin elegant border */
+    border-radius: 32px; /* Smoother corners */
+    padding: 3rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8); /* Deep shadow for depth */
+}
+
+/* Modern Inputs */
+input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: white;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+input:focus {
+    border-color: var(--primary);
+    background: rgba(255, 255, 255, 0.1);
+    outline: none;
+}
+
+/* Buttons */
+.btn, .primary-btn {
+    padding: 12px 24px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    color: white;
+}
+
+.primary-btn { background: linear-gradient(135deg, var(--primary), var(--accent)); width: 100%; }
+.btn-post { background: #10b981; }
+.btn-delete { background: #ef4444; }
+
+/* Grid & Cards */
+.modern-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--glass);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    position: relative;
+    animation: slideUp 0.5s ease-out forwards;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+}
+
+.card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+.card-info { padding: 1.5rem; }
+
+/* Animations */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.card img {
+    width: 100%;
+    height: 380px; /* Uniform height for the library look */
+    object-fit: contain; /* Shows the whole book cover without cropping */
+    background-color: rgba(0,0,0,0.2); /* Fills gaps if cover aspect ratio differs */
+}
+
+
+/* Modal Detail Styling */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(10px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+}
+
+.modal-content {
+    width: 90%;
+    max-width: 800px;
+    padding: 2.5rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 2.5rem;
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+#modalImg {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.extra-info {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.read-btn {
+    margin-top: 2rem;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .modal-content { grid-template-columns: 1fr; padding: 1.5rem; }
+    #modalImg { height: 250px; object-fit: contain; }
+}
+
+
+/* 1. The Book Cards: Scale up and Glow */
+.card:hover {
+    transform: translateY(-12px) scale(1.03); /* Pops up and grows slightly */
+    border-color: var(--accent);
+    box-shadow: 0 20px 40px rgba(168, 85, 247, 0.25); /* Purple glow effect */
+    background: rgba(255, 255, 255, 0.08); /* Gets slightly lighter */
+    z-index: 10;
+}
+
+/* 2. Interactive Buttons: Shrink on click, Grow on hover */
+.btn:hover, .primary-btn:hover, .read-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    filter: brightness(1.2);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active, .primary-btn:active {
+    transform: scale(0.95); /* Tactile click feel */
+}
+
+/* 3.Input Fields: Border glow when hovering/typing */
+input:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+input:focus {
+    transform: scale(1.01);
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+}
+
+/* 4. Modal Image: Slight tilt effect */
+#modalImg:hover {
+    transform: rotate(1deg) scale(1.02);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 5. Smooth Transition for everything */
+* {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+
+.app-layout {
+    display: flex;
+    gap: 30px;
+    padding: 30px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 320px;
+    min-width: 320px;
+    height: calc(100vh - 60px);
+    position: sticky;
+    top: 30px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.content-view {
+    flex: 1; /* Takes up the rest of the space */
+}
+
+.compact-form input {
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+}
+
+.button-stack {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.button-stack .btn {
+    padding: 10px;
+    font-size: 0.8rem;
+}
+
+.divider {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+}
+
+/* Responsive: Stack them on mobile */
+@media (max-width: 900px) {
+    .app-layout { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: static; }
+}
+
+
+.sidebar {
+    width: 320px;
+    min-width: 320px;
+    height: calc(100vh - 60px);
+    position: sticky;
+    top: 30px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    
+    /* ADD THESE TWO LINES */
+    overflow-y: auto; 
+    scrollbar-width: thin; /* Optional: makes scrollbar smaller on Firefox */
+}
+
+/* Optional: Make the scrollbar look cleaner on Chrome/Edge */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+
+/* Styling the My Bookshelf and Back to Library buttons */
+.btn-export, .btn-put {
+    background: #a855f7 !important; /* Purple to match your theme */
+    color: white !important;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-export:hover, .btn-put:hover {
+    background: #9333ea !important; /* Darker purple on hover */
+    transform: translateY(-2px);
+}
+
+/* This makes the Logout button match the width of the other small buttons */
+.btn-delete[onclick="logout()"] {
+    width: 100% !important; 
+    padding: 10px;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    max-width: 200px; /* Limits how wide it can get */
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+}
+
+/* --- Notification Toast --- */
+.notification-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(30, 27, 75, 0.9) !important; /* Dark blue matching your theme */
+    border: 1px solid rgba(168, 85, 247, 0.4) !important; /* Purple border */
+    padding: 15px 25px;
+    border-radius: 12px;
+    z-index: 9999;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: opacity 0.5s ease;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}

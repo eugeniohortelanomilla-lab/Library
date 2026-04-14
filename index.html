@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Athenaeum - Login</title>
+    <link rel="stylesheet" href="shared/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* FORCING THE CINEMATIC BACKGROUND */
+        body.portal-body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #0c0a1f !important;
+            /* Using the image you set up in the shared folder */
+            background-image: url('shared/bg.png') !important; 
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* THE MODERN BLUR OVERLAY */
+        body.portal-body::before {
+            content: '' !important;
+            position: fixed !important;
+            inset: 0 !important;
+            /* Muted Purple to Black Gradient */
+            background: radial-gradient(circle at center, rgba(30, 27, 75, 0.7), rgba(10, 10, 15, 0.95)) !important;
+            /* The Heavy Blur that makes it look modern */
+            backdrop-filter: blur(40px) brightness(0.4) saturate(1.5) !important;
+            -webkit-backdrop-filter: blur(40px) brightness(0.4) saturate(1.5) !important;
+            z-index: -1 !important;
+        }
+
+        /* Ensuring the glass box is visible against the new dark BG */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03) !important;
+            backdrop-filter: blur(20px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+
+<body class="portal-body">
+
+    <div class="glass-card login-box">
+        <div class="brand" style="color: white; font-weight: 800; margin-bottom: 10px;">
+            📚 Digital<span style="color: #a855f7;">Athenaeum</span>
+        </div>
+        
+        <h2 style="color: white; margin-bottom: 20px;">CTU-DB Library</h2>
+        
+        <div class="input-group" style="display: flex; flex-direction: column; gap: 15px;">
+            <input type="text" id="username" placeholder="Username" style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;">
+            <input type="password" id="password" placeholder="Passcode" style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white;">
+        </div>
+        
+        <button class="primary-btn" onclick="login()" style="margin-top: 20px; width: 100%; padding: 12px; border-radius: 8px; border: none; background: #a855f7; color: white; cursor: pointer; font-weight: 600;">
+            Unlock Library
+        </button>
+        
+        <p style="margin-top:20px; cursor:pointer; color:#a855f7; font-weight: 600;" onclick="showRegister()">
+            Create Reader Account
+        </p>
+    </div>
+
+    <script>
+        function login() {
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value.trim();
+            const users = JSON.parse(localStorage.getItem("libraryUsers")) || [];
+
+            if (user === "admin" && pass === "123") {
+                window.location.href = "librarian/index.html";
+            } else {
+                const foundUser = users.find(u => u.username === user && u.password === pass);
+                if (foundUser) {
+                    sessionStorage.setItem("currentUsername", user);
+                    window.location.href = "reader/index.html";
+                } else {
+                    alert("Invalid Credentials");
+                }
+            }
+        }
+
+        // Redirects to the register page
+        function showRegister() { 
+    // This assumes register.html is inside a folder named 'reader'
+    window.location.href = "reader/register.html"; 
+}
+    </script>
+</body>
+</html>
